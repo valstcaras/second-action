@@ -20,6 +20,8 @@ jobs:
               run: npm test
     # this is another job 
     deploy:
+        # allows to run the jobs sequentially, deploy job will run after test job is completed successfully
+        needs: test
         runs-on: ubuntu-latest
         steps:
             - name: Get code
