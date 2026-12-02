@@ -1,0 +1,20 @@
+name:
+    Test Workflow
+on:
+    push
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            # download the code from the repository to the server runner 
+            - name: Get code
+            # official action to checkout the code from the repository. uses keyword to use an action
+              uses: actions/checkout@v3
+            - name: Install Node.js
+              uses: actions/setup-node@v3
+              with:
+                node-version: 18
+            - name: Install dependencies
+              run: npm ci 
+            - name: Run tests
+              run: npm test
